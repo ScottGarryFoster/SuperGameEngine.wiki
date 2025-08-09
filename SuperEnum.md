@@ -60,3 +60,26 @@ Example:
    slower when loading say a large uniform tileset.
 </EnumComment>
 ```
+
+## Enum Value
+The enum value is the main body. Added within the root `<SuperEnum>` node, `<EnumName>` has these attributes:
+1. Name - The actual name of the Enum. Note: Enums must begin with a letter (follow general C++ rules)
+
+In the body of `<EnumName>` each tag is an option of the enum. **The name of each node within is the name of a value of the enum**, for instance this: `<GitHub />` within the `<EnumName Name="Microsoft">` body would create a value of 'Microsoft::Github'. In the body of the value you may add a comment which is added to the enum, note no indents are carried over to the header. Enum values can have these attributes:
+1. Value - Override the value generated. The values are in order and this will affect the values after the one set.
+2. HideFromLists - Allows you to hide a debug value from lists produced in the extras collections. True hides and False is default.
+
+```
+<EnumName Name="SplitUVMethod">
+   <Unknown Value="0" HideFromLists="true">
+      Only used for unsuccessful parsing.
+   </Unknown>
+   <Predefined>
+      All tiles are predefined in the asset file.
+   </Predefined>
+   <UniformByPixel>
+      A width and height is defined across the entire image.
+      These are all the tiles.
+   </UniformByPixel>
+</EnumName>
+```
