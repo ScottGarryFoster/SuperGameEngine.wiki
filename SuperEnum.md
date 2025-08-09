@@ -140,8 +140,17 @@ namespace FatedQuestLibraries
 # Extra Methods
 One of the main methods of using super enums is the extra methods, this section explains the current set of extra methods.
 
+## Standard
+These are all the extra methods provided if 'standard' is used.
+1. static KeyOrButtonState Min() - The lowest value by numeric item. *
+2. static KeyOrButtonState Max() - The highest value by numeric value. *
+3. static std::vector<KeyOrButtonState> ToVector() - Lists items in the enum in a vector form. *
+4. static std::vector<std::string> ToVectorValues() - Lists only the values in a string form of the enum. *
+5. static std::string ToString(KeyOrButtonState value) - Converts the enum value to a string.
+6. static KeyOrButtonState FromString(std::string value, bool checkCase = true) - Convers a string into the enum value. If check case is false then this is handled internally.
+
 ## BitFlag
-These are methods is BitFlag is used.
+These are methods is BitFlag is used. Standard methods are also included.
 
 Example Used:
 ```c++
