@@ -32,10 +32,31 @@ For example:
 
 ## Additional Includes
 As is obvious code such as includes could be added into the header directly however if the enum file moves the link will break. The tag `<AdditionalIncludes>` can be added which is setup such to never fail.
+
 The child of this tag is `<Include RootPath="Folder1\Folder2\File.h" \>` which needs to be the complete path from the repo path. What the code will do is figure out where the enum file is from the repo folder, prepend relative markers and then append this path. This means this path will not fail to find your path provided it is a path **relative to the root of the repo**.
 Example:
 ```XML
 <AdditionalIncludes>
    <Include RootPath="FatedQuest.Libraries\SharedEnums\Objects\EnumFilterFactory.h" />
 </AdditionalIncludes>
+```
+
+## Namespace
+The simplest tag is namespace. It does not need any body and it used to define the main body (not the header or non-extra footer) into the namespace. 
+Define it thus:
+```
+<Namespace Name="SuperGameEngine" />
+```
+
+## Enum Comment
+To add a comment to your enum, add `<EnumComment>` to the `<SuperEnum>` body and the body of this tag will become the comment. Indents will not pass through into the file but line spaces will (this is the case with all comments currently).
+
+Example:
+```
+<EnumComment>
+   The method to split the UVs upon the texture.
+   This ensures we can define several methods which can be later be read in,
+   without defaulting to always using the in tool define method which would be
+   slower when loading say a large uniform tileset.
+</EnumComment>
 ```
