@@ -14,9 +14,28 @@ They are defined in an XML file with the .superenum extension and generated with
 
 # How to author a SuperEnum
 All SuperEnums begin with the same tag: `<SuperEnum>` which encapsulates all the information.
+
 ## Main Tag
 If a 'Type' attribute is added to the main tag such as: `<SuperEnum Type="Standard">` it will override the default which is standard.
 These are the types:
 1. Standard - An enum with values in order
 2. BitFlag - An enum which may have its values set as a flag. This will have more methods in the extras class.
 
+## Header Tag
+Within `<SuperEnum>` a header tag can be added. The contents within are then code printed at the top of the page.
+For example:
+```XML
+<Header>
+    #pragma once
+</Header>
+```
+
+## Additional Includes
+As is obvious code such as includes could be added into the header directly however if the enum file moves the link will break. The tag `<AdditionalIncludes>` can be added which is setup such to never fail.
+The child of this tag is `<Include RootPath="Folder1\Folder2\File.h" \>` which needs to be the complete path from the repo path. What the code will do is figure out where the enum file is from the repo folder, prepend relative markers and then append this path. This means this path will not fail to find your path provided it is a path **relative to the root of the repo**.
+Example:
+```XML
+<AdditionalIncludes>
+   <Include RootPath="FatedQuest.Libraries\SharedEnums\Objects\EnumFilterFactory.h" />
+</AdditionalIncludes>
+```
