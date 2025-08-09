@@ -44,7 +44,7 @@ Example:
 ## Namespace
 The simplest tag is namespace. It does not need any body and it used to define the main body (not the header or non-extra footer) into the namespace. 
 Define it thus:
-```
+```XML
 <Namespace Name="SuperGameEngine" />
 ```
 
@@ -52,7 +52,7 @@ Define it thus:
 To add a comment to your enum, add `<EnumComment>` to the `<SuperEnum>` body and the body of this tag will become the comment. Indents will not pass through into the file but line spaces will (this is the case with all comments currently).
 
 Example:
-```
+```XML
 <EnumComment>
    The method to split the UVs upon the texture.
    This ensures we can define several methods which can be later be read in,
@@ -69,7 +69,7 @@ In the body of `<EnumName>` each tag is an option of the enum. **The name of eac
 1. Value - Override the value generated. The values are in order and this will affect the values after the one set.
 2. HideFromLists - Allows you to hide a debug value from lists produced in the extras collections. True hides and False is default.
 
-```
+```XML
 <EnumName Name="SplitUVMethod">
    <Unknown Value="0" HideFromLists="true">
       Only used for unsuccessful parsing.
@@ -82,4 +82,26 @@ In the body of `<EnumName>` each tag is an option of the enum. **The name of eac
       These are all the tiles.
    </UniformByPixel>
 </EnumName>
+```
+
+## Namespace Footer and Footer
+There are two footers which can be added within the root node `<SuperEnum>`.
+
+`<Footer>` will print the code at the very bottom of the file outside of the namespace, at the very bottom of the file.
+`<NamespaceFooter>` will print the code at the bottom of the file but within the namespace given. This will be after the Extras class.
+
+Example:
+```XML
+<Footer>
+   namespace FatedQuestLibraries
+   {
+      REGISTER_TOOLS_ENUM_FILTER("AssetTemplateLayoutMapType", EAssetTemplateLayoutMapType::ToVectorValues());
+   }
+</Footer>
+```
+```c++
+namespace FatedQuestLibraries
+{
+    REGISTER_TOOLS_ENUM_FILTER("AssetTemplateLayoutMapType", EAssetTemplateLayoutMapType::ToVectorValues());
+}
 ```
