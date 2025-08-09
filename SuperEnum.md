@@ -136,3 +136,82 @@ namespace FatedQuestLibraries
     REGISTER_TOOLS_ENUM_FILTER("AssetTemplateLayoutMapType", EAssetTemplateLayoutMapType::ToVectorValues());
 }
 ```
+
+# Extra Methods
+One of the main methods of using super enums is the extra methods, this section explains the current set of extra methods.
+
+## BitFlag
+These are methods is BitFlag is used.
+
+Example Used:
+```c++
+    enum class KeyOrButtonState : uint8_t
+    {
+        /// <summary>
+        /// Only used for unsuccessful parsing.
+        /// </summary>
+        Unknown = 0,
+
+        /// <summary>
+        /// Key is not pressed at all.
+        /// Default state.
+        /// </summary>
+        Unpressed = 1 << 0,
+
+        /// <summary>
+        /// Has just been pressed. Always also means down. Fires first frame.
+        /// </summary>
+        Pressed = 1 << 1,
+
+        /// <summary>
+        /// Key is down. Fires every frame.
+        /// </summary>
+        Down = 1 << 2,
+
+        /// <summary>
+        /// Key was just release. Fires first frame.
+        /// </summary>
+        Up = 1 << 3,
+    };
+```
+
+Operator Overrides methods are added below the main class to add functionality to the class:
+```c++
+    inline KeyOrButtonState operator | (KeyOrButtonState lhs, KeyOrButtonState rhs)
+    {
+        using T = std::underlying_type_t <KeyOrButtonState>;
+        return static_cast<KeyOrButtonState>(static_cast<T>(lhs) | static_cast<T>(rhs));
+    }
+
+    inline KeyOrButtonState& operator |= (KeyOrButtonState& lhs, KeyOrButtonState rhs)
+    {
+        lhs = lhs | rhs;
+        return lhs;
+    }
+
+    inline KeyOrButtonState operator & (KeyOrButtonState lhs, KeyOrButtonState rhs)
+    {
+        using T = std::underlying_type_t <KeyOrButtonState>;
+        return static_cast<KeyOrButtonState>(static_cast<T>(lhs) & static_cast<T>(rhs));
+    }
+
+    inline KeyOrButtonState& operator &= (KeyOrButtonState& lhs, KeyOrButtonState rhs)
+    {
+        lhs = lhs | rhs;
+        return lhs;
+    }
+```
+
+The follow are added to the extra class which is named 'E' then the name of your enum.
+```c++
+/// <summary>
+/// Test to see whether value has the given flag.
+/// </summary>
+/// <param name="origin">Origin to look for flag in. </param>
+/// <param name="lookFor">Value to look for. </param>
+/// <returns>True means has flag. </returns>
+static bool HasFlag(KeyOrButtonState origin, KeyOrButtonState lookFor)
+{
+   return (origin & lookFor) != KeyOrButtonState::Unknown;
+}
+```
