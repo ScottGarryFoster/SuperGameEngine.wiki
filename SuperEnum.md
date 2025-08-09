@@ -40,7 +40,9 @@ Example:
    <Include RootPath="FatedQuest.Libraries\SharedEnums\Objects\EnumFilterFactory.h" />
 </AdditionalIncludes>
 ```
-
+```c++
+#include "../../../../../../FatedQuest.Libraries\SharedEnums\Objects\EnumFilterFactory.h"
+```
 ## Namespace
 The simplest tag is namespace. It does not need any body and it used to define the main body (not the header or non-extra footer) into the namespace. 
 Define it thus:
@@ -59,6 +61,15 @@ Example:
    without defaulting to always using the in tool define method which would be
    slower when loading say a large uniform tileset.
 </EnumComment>
+```
+```c++
+/// <summary>
+/// The method to split the UVs upon the texture.
+/// This ensures we can define several methods which can be later be read in,
+/// without defaulting to always using the in tool define method which would be
+/// slower when loading say a large uniform tileset.
+/// </summary>
+enum class SplitUVMethod : uint8_t
 ```
 
 ## Enum Value
@@ -82,6 +93,26 @@ In the body of `<EnumName>` each tag is an option of the enum. **The name of eac
       These are all the tiles.
    </UniformByPixel>
 </EnumName>
+```
+```c++
+enum class SplitUVMethod : uint8_t
+{
+    /// <summary>
+    /// Only used for unsuccessful parsing.
+    /// </summary>
+    Unknown = 0,
+
+    /// <summary>
+    /// All tiles are predefined in the asset file.
+    /// </summary>
+    Predefined,
+
+    /// <summary>
+    /// A width and height is defined across the entire image.
+    /// These are all the tiles.
+    /// </summary>
+    UniformByPixel,
+};
 ```
 
 ## Namespace Footer and Footer
