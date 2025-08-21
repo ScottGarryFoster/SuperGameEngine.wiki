@@ -11,5 +11,6 @@ Somethings to consider:
 
 ## 
 
-1. Add the type to the Superenum in SerializableDataType and regenerate
+1. Add the type to the Superenum in `SerializableDataType` and regenerate the enum and the engine project.
+2. Make a Serializable Property which inherits from `BasicSerializableProperty`. Look at `TextSerializableProperty` for an example (the SuperGameEngine one).
 2. Add the serializable creator to this: SerializablePropertyLoader::ToolsFromComponent so that the Tools may parse correctly.
