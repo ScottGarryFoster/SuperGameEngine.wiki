@@ -14,5 +14,5 @@ Somethings to consider:
 1. Add the type to the Superenum in `SerializableDataType` and regenerate the enum and the engine project.
 2. Add the ability to parse the information in and out in SuperGameEngine::SuperSerializableParser
 3. Make a Serializable Property which inherits from `BasicSerializableProperty`. Look at `TextSerializableProperty` for an example (the SuperGameEngine one).
-4. Then for the Tools make a ToolsSerializableProperty look at TextSerializableProperty. This will contain how the Inspector will edit the property.
+4. Then for the Tools make a ToolsSerializableProperty look at TextSerializableProperty. This will contain how the Inspector will edit the property. (This will use the BasicSerializableProperty)
 5. Add the ToolsSerializableProperty to this: SerializablePropertyLoader::ToolsFromComponent so that the Tools may create it correctly.
